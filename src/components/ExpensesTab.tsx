@@ -139,7 +139,7 @@ export default function ExpensesTab({ userId, householdId }: ExpensesTabProps) {
   }
 
   // Get unique categories for filter
-  const categories = Array.from(new Set(expenses.map(e => e.category).filter(Boolean)))
+  const categories = Array.from(new Set(expenses.map(e => e.category).filter((c): c is string => !!c)))
 
   // Apply filters
   const filteredExpenses = expenses.filter(expense => {
